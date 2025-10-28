@@ -1,11 +1,12 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import './style.css';
 
 const EditEmployee = () => {
     const {id} = useParams()
     const [category, setCategory] = useState([])
-    const [error, setError] = useState('');
+    const [error] = useState('');
     const navigate = useNavigate()
 
     const [employee, setEmployee] = useState({

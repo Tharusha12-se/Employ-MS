@@ -16,7 +16,7 @@ const Dashboard = () => {
         .then(result => {
             if(result.data.Status){
                 alert("Logout successfully!");
-                navigate('/adminlogin')
+                navigate('/')
             }
         })
     }
@@ -27,13 +27,9 @@ const Dashboard = () => {
             {/* Sidebar */}
             <div className='col-auto col-md-3 col-xl-2 px-sm-2 px-0 sidebar-gradient'>
                 <div className='d-flex flex-column align-items-center align-items-sm-start px-3 pt-2 text-white min-vh-100 sidebar-scroll'>
-                    {/* Brand Logo */}
-                    <Link to='/dashboard' className='d-flex align-items-center pb-3 mb-md-0 me-md-auto text-white text-decoration-none mt-3'>
-                        <i className="fs-4 bi bi-code-slash sidebar-brand-icon me-2"></i>
-                        <span className='fs-5 d-none d-sm-inline sidebar-brand'>
-                            Code With Yousof
-                        </span>
-                    </Link>
+                  <br />
+                  <br />
+                  <br />
                     
                     {/* Navigation Menu */}
                     <ul className='nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start w-100' id='menu'>
@@ -65,12 +61,15 @@ const Dashboard = () => {
                             </Link>
                         </li>
 
+                        
+
                         <li className='nav-item-custom w-100' onClick={handleLogout}>
                             <Link className='nav-link px-3 py-3 align-middle text-white nav-link-custom nav-logout'>
                                 <i className="fs-5 bi bi-box-arrow-left me-3 icon-logout"></i>
                                 <span className='d-none d-sm-inline'>Logout</span>
                             </Link>
                         </li>
+                        
                     </ul>
 
                     {/* Footer */}

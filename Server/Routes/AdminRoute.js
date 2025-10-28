@@ -7,21 +7,53 @@ import path from "path";
 
 const router = express.Router();
 
+// Add middleware to parse JSON bodies
+router.use(express.json());
+router.use(express.urlencoded({ extended: true }));
+
 router.post('/adminlogin', (req, res) => {
-    const sql = "SELECT * FROM admin WHERE email = ? AND password = ?";
-    con.query(sql, [req.body.email, req.body.password], (err, result) => {
+    const sql = "SELECT * FROM admin WHERE email = ?";
+    con.query(sql, [req.body.email], (err, result) => {
         if (err) return res.json({ loginStatus: false, Error: "Query Error" })
         if (result.length > 0) {
-            const email = result[0].email;
-            const token = jwt.sign(
-                { role: "admin", email: email },
-                "jwt_secrey_key",  // Fixed: comma instead of space
-                { expiresIn: '1d' }
-            );
-            res.cookie('token', token)
-            return res.json({ loginStatus: true })
+            // Check if password is hashed 
+            const storedPassword = result[0].password;
+            const inputPassword = req.body.password;
+            
+            if (storedPassword.startsWith('$2b$')) {
+                // Compare hashed password
+                bcrypt.compare(inputPassword, storedPassword, (err, response) => {
+                    if (err) return res.json({ loginStatus: false, Error: "Password comparison error" });
+                    if (response) {
+                        const email = result[0].email;
+                        const token = jwt.sign(
+                            { role: "admin", email: email },
+                            "jwt_secrey_key",
+                            { expiresIn: '1d' }
+                        );
+                        res.cookie('token', token)
+                        return res.json({ loginStatus: true })
+                    } else {
+                        return res.json({ loginStatus: false, Error: "Wrong email or password" })
+                    }
+                });
+            } else {
+                // Compare  password
+                if (inputPassword === storedPassword) {
+                    const email = result[0].email;
+                    const token = jwt.sign(
+                        { role: "admin", email: email },
+                        "jwt_secrey_key",
+                        { expiresIn: '1d' }
+                    );
+                    res.cookie('token', token)
+                    return res.json({ loginStatus: true })
+                } else {
+                    return res.json({ loginStatus: false, Error: "Wrong email or password" })
+                }
+            }
         } else {
-            return res.json({ loginStatus: false, Error: "Wrong email and password" })
+            return res.json({ loginStatus: false, Error: "Wrong email or password" })
         }
     })
 })
@@ -167,6 +199,125 @@ router.get('/admin_record', (req, res) => {
         return res.json({ Status: true, Result: result });
     });
 })
+
+// Get Admin Data
+router.get('/admin', (req, res) => {
+    const adminId = 1; // You should get this from session/token
+    const sql = "SELECT email FROM admin WHERE id = ?";
+    
+    con.query(sql, [adminId], (err, result) => {
+        if (err) {
+            console.log("SQL Error:", err);
+            return res.json({ Status: false, Error: "Query Error" });
+        }
+        if (result.length > 0) {
+            return res.json({ Status: true, Result: result[0] });
+        } else {
+            return res.json({ Status: false, Error: "Admin not found" });
+        }
+    });
+});
+
+// Update Admin Password 
+router.put('/update_admin_password', (req, res) => {
+    console.log("Request body:", req.body);
+    console.log("Request headers:", req.headers);
+
+    // Check if req.body exists
+    if (!req.body) {
+        return res.json({ Status: false, Error: "Request body is undefined" });
+    }
+
+    const { currentPassword, newPassword } = req.body;
+
+    // Validate required fields
+    if (!currentPassword || !newPassword) {
+        return res.json({ Status: false, Error: "Current password and new password are required" });
+    }
+
+    if (newPassword.length < 6) {
+        return res.json({ Status: false, Error: "New password must be at least 6 characters long" });
+    }
+
+    const adminId = 1; 
+
+    // get admin data
+    const verifySql = "SELECT * FROM admin WHERE id = ?";
+    con.query(verifySql, [adminId], (err, result) => {
+        if (err) {
+            console.log("SQL Error in verification:", err);
+            return res.json({ Status: false, Error: "Database error during verification" });
+        }
+
+        if (result.length === 0) {
+            console.log("Admin not found with ID:", adminId);
+            return res.json({ Status: false, Error: "Admin not found" });
+        }
+
+        const adminData = result[0];
+        const storedPassword = adminData.password;
+
+        console.log("Found admin:", adminData.email);
+
+        // Check if current password is stored as hash 
+        const verifyPassword = (callback) => {
+            if (storedPassword.startsWith('$2b$')) {
+                // Password is hashed - use bcrypt.compare
+                bcrypt.compare(currentPassword, storedPassword, (err, response) => {
+                    if (err) {
+                        console.log("Bcrypt compare error:", err);
+                        callback(err, false);
+                    } else {
+                        callback(null, response);
+                    }
+                });
+            } else {
+                // Password is plain text - direct comparison
+                console.log("Comparing plain text passwords");
+                callback(null, currentPassword === storedPassword);
+            }
+        };
+
+        // Verify current password
+        verifyPassword((err, isMatch) => {
+            if (err) {
+                return res.json({ Status: false, Error: "Password verification error" });
+            }
+
+            if (!isMatch) {
+                console.log("Current password is incorrect");
+                return res.json({ Status: false, Error: "Current password is incorrect" });
+            }
+
+            console.log("Current password verified, hashing new password...");
+
+            // Hash the new password
+            bcrypt.hash(newPassword, 10, (err, hash) => {
+                if (err) {
+                    console.log("Bcrypt hash error:", err);
+                    return res.json({ Status: false, Error: "Password hashing error" });
+                }
+
+                // Update the password with hash
+                const updateSql = "UPDATE admin SET password = ? WHERE id = ?";
+                console.log("Updating password in database...");
+                
+                con.query(updateSql, [hash, adminId], (err, result) => {
+                    if (err) {
+                        console.log("SQL Error in update:", err);
+                        return res.json({ Status: false, Error: "Database error during update" });
+                    }
+                    
+                    console.log("Password updated successfully for admin:", adminData.email);
+                    return res.json({ 
+                        Status: true, 
+                        Message: "Password updated successfully" 
+                    });
+                });
+            });
+        });
+    });
+});
 
 //logout
 router.get('/logout', (req, res) => {

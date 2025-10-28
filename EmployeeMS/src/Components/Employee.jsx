@@ -1,6 +1,7 @@
 import { Link} from 'react-router-dom'
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
+import './style.css';
 
 const Employee = () => {
   const [employee, setEmployee] = useState([])

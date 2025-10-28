@@ -6,6 +6,29 @@
     background-size: 100% 120%;
 }
 
+/* Mobile responsive for login */
+@media (max-width: 768px) {
+    .loginPage {
+        background-size: cover;
+        background-position: center;
+        padding: 20px;
+    }
+    
+    .loginForm {
+        margin: 10px;
+        padding: 20px;
+        width: 100%;
+        max-width: none;
+    }
+}
+
+@media (max-width: 576px) {
+    .loginPage {
+        background-size: cover;
+        background-attachment: fixed;
+    }
+}
+
 .loginForm{
     background-color: rgba(1, 32, 93, 0.6);
     color: white;
@@ -21,6 +44,26 @@
 /* Sidebar Styles */
 .sidebar-gradient {
   background: linear-gradient(180deg, #2c3e50 0%, #3498db 100%) !important;
+}
+
+/* Mobile sidebar */
+@media (max-width: 768px) {
+    .sidebar-gradient {
+        position: fixed;
+        z-index: 1000;
+        width: 280px;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+    
+    .sidebar-gradient.mobile-open {
+        transform: translateX(0);
+    }
+    
+    .main-content {
+        margin-left: 0 !important;
+        width: 100%;
+    }
 }
 
 .sidebar-brand {
@@ -118,6 +161,19 @@
   border-bottom: none !important;
 }
 
+/* Mobile header */
+@media (max-width: 768px) {
+    .content-header {
+        padding: 15px;
+        margin-top: 10px;
+        text-align: center;
+    }
+    
+    .content-header h4 {
+        font-size: 1.2rem;
+    }
+}
+
 .content-header h4 {
   font-weight: 600;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
@@ -204,9 +260,39 @@
     margin-top: 120px;
 }
 
+/* Mobile form container */
+@media (max-width: 768px) {
+    .add_category_box {
+        margin-top: 80px;
+        padding: 15px;
+        margin-left: 10px;
+        margin-right: 10px;
+    }
+}
+
+@media (max-width: 576px) {
+    .add_category_box {
+        margin-top: 60px;
+        padding: 10px;
+    }
+}
+
 .add_category_box {
   min-height: 80vh;
   background-color: #f8f9fa;
+}
+
+/* Mobile form elements */
+@media (max-width: 576px) {
+    .form-control, .form-select {
+        font-size: 16px; /* Prevents zoom on iOS */
+        padding: 12px;
+    }
+    
+    .btn-success {
+        width: 100%;
+        padding: 12px;
+    }
 }
 
 .form-control:focus {
@@ -237,29 +323,117 @@
   border-radius: 50%;
 }
 
+/* Mobile table responsive */
+@media (max-width: 768px) {
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .employeeImage {
+        width: 35px;
+        height: 35px;
+    }
+}
+
 /* dashboard card view */
 /* Dashboard Home Styles */
 .dashboard-home {
   padding: 20px;
 }
 
+/* Updated card container for better responsiveness */
+.stat-cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  padding: 10px;
+}
+
 .stat-card {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   border-radius: 15px;
   padding: 25px;
-  margin: 15px;
-  width: 300px;
-  height: 180px;
   color: white;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
   display: flex;
-  flex-direction: column; /* Changed from row to column */
-  align-items: center; /* Center horizontally */
-  justify-content: center; /* Center vertically */
-  text-align: center; /* Center text */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
+  flex: 1;
+  min-width: 280px;
+  max-width: 320px;
+  height: 180px;
+}
+
+/* Tablet responsive */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .stat-card {
+    min-width: 250px;
+    max-width: 280px;
+    height: 170px;
+    padding: 20px;
+  }
+}
+
+/* Mobile responsive for cards */
+@media (max-width: 768px) {
+  .dashboard-home {
+    padding: 10px;
+  }
+  
+  .stat-cards-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .stat-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: auto;
+    margin: 5px 0;
+    height: 160px;
+    padding: 20px;
+  }
+  
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+  
+  .card-content h2 {
+    font-size: 1.8rem;
+  }
+  
+  .card-content h3 {
+    font-size: 0.9rem;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .stat-card {
+    height: 150px;
+    padding: 15px;
+  }
+  
+  .card-icon {
+    font-size: 1.8rem;
+  }
+  
+  .card-content h2 {
+    font-size: 1.6rem;
+  }
+  
+  .card-content h3 {
+    font-size: 0.85rem;
+  }
 }
 
 .stat-card::before {
@@ -284,15 +458,15 @@
 }
 
 .card-icon {
-  font-size: 2.5rem; /* Slightly smaller for better balance */
-  margin-bottom: 15px; /* Space below icon */
+  font-size: 2.5rem;
+  margin-bottom: 15px;
   opacity: 0.9;
   z-index: 2;
 }
 
 .card-content {
   z-index: 2;
-  width: 100%; /* Full width for proper centering */
+  width: 100%;
 }
 
 .card-content h3 {
@@ -305,7 +479,7 @@
 }
 
 .card-content h2 {
-  font-size: 2.2rem; /* Slightly smaller for better balance */
+  font-size: 2.2rem;
   font-weight: 700;
   margin: 0 0 5px 0;
 }
@@ -327,31 +501,6 @@
 
 .salary-card {
   background: linear-gradient(135deg, #ff6b6b 0%, #ffa8a8 100%);
-}
-
-/* Responsive design */
-@media (max-width: 768px) {
-  .dashboard-home .d-flex {
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .stat-card {
-    width: 100%;
-    max-width: 350px;
-    margin: 10px 0;
-    height: 160px; /* Slightly shorter on mobile */
-    padding: 20px;
-  }
-  
-  .card-icon {
-    font-size: 2rem;
-    margin-bottom: 10px;
-  }
-  
-  .card-content h2 {
-    font-size: 1.8rem;
-  }
 }
 
 /* Animation for card entrance */
@@ -377,4 +526,25 @@
 .stat-card:nth-child(3) {
   animation-delay: 0.4s;
 }
- 
+
+/* Mobile menu toggle button (add this to your HTML) */
+.mobile-menu-toggle {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-menu-toggle {
+    display: block;
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1001;
+    background: rgba(52, 152, 219, 0.9);
+    border: none;
+    border-radius: 5px;
+    color: white;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-size: 1.2rem;
+  }
+}

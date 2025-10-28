@@ -1,6 +1,7 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import './style.css';
 
 const AddEmployee = () => {
   const [employee, setEmployee] = useState({
@@ -76,6 +77,19 @@ const AddEmployee = () => {
               className='form-control rounded-0'
               id='inputName' 
               placeholder='Enter Name'
+              value={employee.name}
+              onChange={(e) => setEmployee({...employee, name: e.target.value})}
+              autoComplete="off"
+            />
+          </div>
+
+           <div className='col-12'>
+            <label htmlFor='inputASample' className='form-label'><strong>Sample:</strong></label>
+            <input
+              type="text"
+              className='form-control rounded-0'
+              id='inputName' 
+              placeholder='Enter Sample'
               value={employee.name}
               onChange={(e) => setEmployee({...employee, name: e.target.value})}
               autoComplete="off"

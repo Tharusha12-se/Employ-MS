@@ -10,13 +10,14 @@ import Profile from './Components/Profile';
 import AddCategory from './Components/AddCategory';
 import AddEmployee from './Components/AddEmployee';
 import EditEmployee from './Components/EditEmployee';
+import New from './Components/New';
 
 function App() {
 
   return (
     <BrowserRouter>
     <Routes>
-      <Route path='/adminlogin' element={<Login/>}/>
+      <Route path='/' element={<Login/>}/>
       <Route path='/dashboard' element={<Dashboard/>}>
         <Route path='' element={<Home/>}></Route>
         <Route path='/dashboard/employee' element={<Employee/>}></Route>
